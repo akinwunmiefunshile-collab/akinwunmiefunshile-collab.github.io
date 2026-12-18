@@ -3,146 +3,52 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Akinwunmi Efunshile · AI systems & automation</title>
-<meta name="description" content="Akinwunmi Efunshile builds AI agents, automation workflows, API integrations and data pipelines that run in production, and check their own work.">
+<title>Akinwunmi Efunshile · AI systems &amp; automation</title>
+<meta name="description" content="I build AI agents, automation workflows, API integrations and data pipelines that run in production, and check their own work.">
+<link rel="canonical" href="https://akinwunmiefunshile-collab.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Akinwunmi Efunshile · AI systems &amp; automation">
+<meta property="og:description" content="I build AI agents, automation workflows, API integrations and data pipelines that run in production, and check their own work.">
+<meta property="og:url" content="https://akinwunmiefunshile-collab.github.io/">
+<meta property="og:image" content="https://akinwunmiefunshile-collab.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F2F3EE">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --paper: #F2F3EE;
-    --card: #FBFBF8;
-    --ink: #15171C;
-    --muted: #5E6470;
-    --line: #D9DBD2;
-    --cord: #D7263D;      /* patch-cord red: the one accent */
-    --wire: #1F4E79;      /* exchange blue: links and data */
-    --ok: #1E7A4C;
-    --display: "Bricolage Grotesque", system-ui, sans-serif;
-    --body: "IBM Plex Sans", system-ui, sans-serif;
-    --mono: "IBM Plex Mono", ui-monospace, monospace;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
-  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
-  a { color: var(--wire); text-underline-offset: 3px; }
-  a:focus-visible, button:focus-visible { outline: 3px solid var(--cord); outline-offset: 3px; border-radius: 4px; }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
-
-  /* top bar */
-  .bar { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; font: 500 14px var(--mono); }
-  .bar b { font-weight: 500; }
-  .bar nav { display: flex; gap: 22px; }
-  .bar nav a { color: var(--ink); text-decoration: none; }
-  .bar nav a:hover { color: var(--cord); }
-
-  /* hero */
-  .hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; padding: 56px 0 72px; }
-  .eyebrow { font: 500 13px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0 0 18px; }
-  h1 { font: 800 clamp(40px, 5.6vw, 68px)/1.02 var(--display); letter-spacing: -.025em; margin: 0 0 22px; }
-  h1 em { font-style: normal; color: var(--cord); }
-  .lede { font-size: 19px; color: #2C3038; max-width: 33em; margin: 0 0 30px; }
-  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
-  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 10px; font: 600 15px var(--body); text-decoration: none; border: 1.5px solid var(--ink); color: var(--ink); background: transparent; }
-  .btn.main { background: var(--ink); color: var(--paper); }
-  .btn:hover { transform: translateY(-1px); }
-  .btn svg { width: 17px; height: 17px; }
-
-  /* signature: the grader refusing a quote nobody said */
-  .check { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 18px 40px -24px rgba(21,23,28,.35); overflow: hidden; font: 400 14px/1.55 var(--mono); }
-  .check-head { display: flex; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 12.5px; }
-  .check-head i { font-style: normal; display: inline-flex; gap: 6px; }
-  .check-head i::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--cord); margin-top: 5px; }
-  .tx { padding: 16px 18px 6px; }
-  .tx p { margin: 0 0 8px; }
-  .tx .who { color: var(--muted); }
-  mark { background: rgba(30,122,76,.13); color: inherit; border-bottom: 2px solid var(--ok); padding: 0 2px; }
-  .verdicts { border-top: 1px dashed var(--line); padding: 12px 18px 16px; }
-  .v { display: grid; grid-template-columns: 22px 1fr auto; gap: 8px; align-items: baseline; margin: 6px 0; }
-  .v .q { color: #2C3038; }
-  .v.bad .q { text-decoration: line-through; text-decoration-color: var(--cord); color: var(--muted); }
-  .v .s { font-weight: 500; }
-  .v.good .s { color: var(--ok); }
-  .v.bad .s { color: var(--cord); }
-  .v.good::before { content: "✓"; color: var(--ok); font-weight: 600; }
-  .v.bad::before { content: "✕"; color: var(--cord); font-weight: 600; }
-  .check-foot { background: #F6F0E8; color: #6B3B1F; padding: 10px 18px; font-size: 12.5px; border-top: 1px solid var(--line); }
-
-  /* sections */
-  section { padding: 72px 0; border-top: 1px solid var(--line); }
-  .sec-head { display: grid; grid-template-columns: 260px 1fr; gap: 40px; margin-bottom: 36px; }
-  h2 { font: 700 30px/1.15 var(--display); letter-spacing: -.015em; margin: 0; }
-  .sec-head p { margin: 0; color: #2C3038; max-width: 40em; }
-
-  /* production systems */
-  .sys { display: grid; grid-template-columns: 260px 1fr; gap: 40px; padding: 30px 0; border-top: 1px solid var(--line); }
-  .sys:first-of-type { border-top: 0; }
-  .sys-meta { font: 400 13px/1.7 var(--mono); color: var(--muted); }
-  .sys-meta b { display: block; color: var(--ink); font: 700 21px/1.2 var(--display); letter-spacing: -.01em; margin-bottom: 10px; }
-  .sys h3 { font: 600 18px/1.4 var(--body); margin: 0 0 10px; }
-  .sys ul { margin: 0 0 14px; padding-left: 20px; }
-  .sys li { margin: 4px 0; }
-  .proof { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 12px; }
-  .proof div { font: 400 13px var(--mono); color: var(--muted); }
-  .proof strong { display: block; font: 700 26px/1.1 var(--display); color: var(--ink); letter-spacing: -.01em; }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
-  .tags span { font: 400 12.5px var(--mono); border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 3px 10px; }
-
-  /* repos */
-  .repos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .repo { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; text-decoration: none; color: var(--ink); transition: border-color .15s, transform .15s; }
-  .repo:hover { border-color: var(--ink); transform: translateY(-2px); }
-  .repo .path { font: 500 13px var(--mono); color: var(--wire); margin-bottom: 10px; }
-  .repo h3 { font: 700 20px/1.2 var(--display); margin: 0 0 8px; }
-  .repo p { margin: 0 0 16px; font-size: 15.5px; color: #2C3038; flex: 1; }
-  .repo .foot { font: 400 12.5px var(--mono); color: var(--muted); display: flex; justify-content: space-between; }
-
-  /* principles */
-  .rules { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 40px; }
-  .rule { padding: 18px 0; border-top: 1px solid var(--line); }
-  .rule h3 { font: 600 17px var(--body); margin: 0 0 4px; }
-  .rule p { margin: 0; color: #2C3038; font-size: 15.5px; }
-
-  .stack { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; font-size: 15px; }
-  .stack h3 { font: 500 12.5px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 8px; }
-  .stack p { margin: 0; }
-
-  footer { border-top: 1px solid var(--line); padding: 56px 0 72px; }
-  footer h2 { font-size: clamp(30px, 4vw, 44px); margin-bottom: 14px; }
-  footer p { color: #2C3038; margin: 0 0 24px; }
-  .small { font: 400 12.5px var(--mono); color: var(--muted); margin-top: 40px; }
-
-  @media (max-width: 900px) {
-    .hero, .sec-head, .sys { grid-template-columns: 1fr; gap: 24px; }
-    .repos, .rules { grid-template-columns: 1fr; }
-    .stack { grid-template-columns: repeat(2, 1fr); }
-    .bar nav { display: none; }
-    .hero { padding-top: 24px; }
-  }
-</style>
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Akinwunmi Efunshile","jobTitle":"AI systems and automation","url":"https://akinwunmiefunshile-collab.github.io","email":"mailto:akinwunmiefunshile@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Lagos","addressCountry":"NG"},"sameAs":["https://github.com/akinwunmiefunshile-collab","https://linkedin.com/in/akinwunmi-efunshile-b4215020"],"knowsAbout":["AI agents","LLM integration","Automation workflows","API integrations","Data processing"]}</script>
 </head>
 <body>
-<div class="wrap">
-  <header class="bar">
-    <b>akinwunmi efunshile</b>
-    <nav aria-label="Sections"><a href="#systems">Systems</a><a href="#code">Code</a><a href="#how">How I work</a><a href="#contact">Contact</a></nav>
-  </header>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15171C"/><text x="6" y="22" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="15" fill="#F2F3EE">AE</text><circle cx="26" cy="25" r="3.2" fill="#D7263D"/></svg><span>akinwunmi efunshile</span></a>
+    <button class="menu-toggle" aria-controls="menu" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+    <nav class="menu" id="menu" aria-label="Main">
+      <a href="index.html#work" aria-current="page">Work</a>
+      <a href="about.html">About</a>
+      <a href="https://github.com/akinwunmiefunshile-collab">GitHub</a>
+      <a class="btn" href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
 
-  <main>
+<div class="wrap">
   <div class="hero">
     <div>
-      <p class="eyebrow">AI systems &amp; automation · Lagos, Nigeria · remote</p>
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Open to remote roles · Lagos, Nigeria · US hours</p>
       <h1>I build AI systems that <em>check their own work.</em></h1>
-      <p class="lede">AI agents, automation workflows, API integrations and data pipelines, running in production for a US sales and front-office team. Every one of them has tests, cost limits and a human checkpoint before anything reaches a real customer.</p>
+      <p class="lede">AI agents, automation workflows, API integrations and data pipelines for a US sales and front-office team. Each one has tests, a cost limit and a human checkpoint before anything reaches a real customer.</p>
       <div class="cta">
-        <a class="btn main" href="#systems">See the systems</a>
+        <a class="btn main" href="#work">See the work</a>
         <a class="btn" href="https://github.com/akinwunmiefunshile-collab"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>GitHub</a>
-        <a class="btn" href="https://linkedin.com/in/akinwunmi-efunshile-b4215020">LinkedIn</a>
+        <a class="btn" href="https://linkedin.com/in/akinwunmi-efunshile-b4215020"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>LinkedIn</a>
       </div>
     </div>
-
-    <figure class="check" aria-label="Example: an AI call grade being checked against the transcript">
+    <figure class="check" aria-label="Example: an AI grade being checked against the call transcript">
       <div class="check-head"><i>ai-call-grader · checking a grade</i><span>call 0412</span></div>
       <div class="tx">
         <p><span class="who">Caller:</span> Quick question, Rick: <mark>what happens to the calls that come in?</mark></p>
@@ -150,167 +56,127 @@
         <p><span class="who">Caller:</span> <mark>Would Tuesday at 10 or Thursday at 2 work better?</mark></p>
       </div>
       <div class="verdicts">
-        <div class="v good"><span class="q">discovery: "what happens to the calls…"</span><span class="s">3/3 found</span></div>
-        <div class="v good"><span class="q">close: "Tuesday at 10 or Thursday at 2"</span><span class="s">3/3 found</span></div>
-        <div class="v bad"><span class="q">objection: "so you'd sign up today?"</span><span class="s">not said</span></div>
+        <div class="v good"><span class="q">discovery: "what happens to the calls…"</span><span class="s">3/3 · found</span></div>
+        <div class="v good"><span class="q">close: "Tuesday at 10 or Thursday at 2"</span><span class="s">3/3 · found</span></div>
+        <div class="v bad"><span class="q">objection: "so you'd sign up today?"</span><span class="s">never said</span></div>
       </div>
       <figcaption class="check-foot">The model quoted something nobody said, so this grade goes to a person, not the leaderboard.</figcaption>
     </figure>
   </div>
+</div>
 
-  <section id="systems">
+<div class="band" aria-label="Highlights">
+  <div class="wrap stats">
+    <div class="stat"><strong>17,000+</strong><span>leads in the calling CRM I build</span></div>
+    <div class="stat"><strong>250+</strong><span>production releases, each backed up and checked</span></div>
+    <div class="stat"><strong>0/5 → 10/10</strong><span>AI voice caller, practice calls passed</span></div>
+    <div class="stat"><strong>1,216</strong><span>verified leads from one API pipeline run</span></div>
+  </div>
+</div>
+
+<section id="work">
+  <div class="wrap">
     <div class="sec-head">
-      <h2>Systems in production</h2>
-      <p>Built for FlyHire Connections, a US company that runs outbound calling and front-office work for small businesses. The code is private, so here is what each system does, how it is built, and what it changed.</p>
+      <div><span class="kicker">Selected work</span><h2>Selected systems</h2></div>
+      <p>Built for <strong>FlyHire Connections</strong>, a US company that runs outbound calling and front-office work for small businesses. The code is private, so each case study covers the problem, how it is built, the decisions that matter and what it changed.</p>
     </div>
+    <div class="cases">
+      <a class="case reveal" href="work/ai-voice-caller.html">
+  <div class="art"><svg viewBox="0 0 520 76" role="img" aria-label="Phone to Speech → text to Claude to Text → speech to Calendar" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ahm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#5E6470"/></marker></defs><rect x="0.75" y="10" width="88.1" height="54" rx="10" fill="#FBFBF8" stroke="#C9CCC2" stroke-width="1.5"/><text x="44.8" y="42" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="12" fill="#15171C">Phone</text><line x1="91.6" y1="37" x2="104.6" y2="37" stroke="#5E6470" stroke-width="1.5" marker-end="url(#ahm)"/><rect x="108.35" y="10" width="88.1" height="54" rx="10" fill="#FBFBF8" stroke="#C9CCC2" stroke-width="1.5"/><text x="152.39999999999998" y="42" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="12" fill="#15171C">Speech → text</text><line x1="199.2" y1="37" x2="212.2" y2="37" stroke="#5E6470" stroke-width="1.5" marker-end="url(#ahm)"/><rect x="215.95" y="10" width="88.1" height="54" rx="10" fill="#15171C" stroke="#15171C" stroke-width="1.5"/><text x="260" y="42" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="12" fill="#F2F3EE">Claude</text><line x1="306.79999999999995" y1="37" x2="319.79999999999995" y2="37" stroke="#5E6470" stroke-width="1.5" marker-end="url(#ahm)"/><rect x="323.54999999999995" y="10" width="88.1" height="54" rx="10" fill="#FBFBF8" stroke="#C9CCC2" stroke-width="1.5"/><text x="367.59999999999997" y="42" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="12" fill="#15171C">Text → speech</text><line x1="414.4" y1="37" x2="427.4" y2="37" stroke="#5E6470" stroke-width="1.5" marker-end="url(#ahm)"/><rect x="431.15" y="10" width="88.1" height="54" rx="10" fill="#FBFBF8" stroke="#C9CCC2" stroke-width="1.5"/><text x="475.2" y="42" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="12" fill="#15171C">Calendar</text></svg></div>
+  <div class="meta"><span class="status pilot">Pilot</span><span>AI agent · real-time voice · LLM</span></div>
+  <h3>AI voice caller</h3>
+  <p>An AI agent that phones businesses, holds a real conversation and books meetings, and is not allowed near a real lead until it passes and a person signs off.</p>
+  <div class="nums"><div><strong>0/5 → 10/10</strong>practice calls passed</div><div><strong>96.8</strong>average score</div></div>
+  <span class="go">Read the case study</span>
+</a>
+      <a class="case reveal" href="work/sales-crm.html">
+  <div class="art"><svg viewBox="0 0 520 76" role="img" aria-label="Lead queue to Browser call to Outcome to Client calendar to Follow-up" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ahm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#5E6470"/></marker></defs><rect x="0.75" y="10" width="88.1" height="54" rx="10" fill="#FBFBF8" stroke="#C9CCC2" stroke-width="1.5"/><text x="44.8" y="42" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="12" fill="#15171C">Lead queue</text><line x1="91.6" y1="37" x2="104.6" y2="37" stroke="#5E6470" stroke-width="1.5" marker-end="url(#ahm)"/><rect x="108.35" y="10" width="88.1" height="54" rx="10" fill="#FBFBF8" stroke="#C9CCC2" stroke-width="1.5"/><text x="152.39999999999998" y="42" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="12" fill="#15171C">Browser call</text><line x1="199.2" y1="37" x2="212.2" y2="37" stroke="#5E6470" stroke-width="1.5" marker-end="url(#ahm)"/><rect x="215.95" y="10" width="88.1" height="54" rx="10" fill="#FBFBF8" stroke="#C9CCC2" stroke-width="1.5"/><text x="260" y="42" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="12" fill="#15171C">Outcome</text><line x1="306.79999999999995" y1="37" x2="319.79999999999995" y2="37" stroke="#5E6470" stroke-width="1.5" marker-end="url(#ahm)"/><rect x="323.54999999999995" y="10" width="88.1" height="54" rx="10" fill="#FBFBF8" stroke="#C9CCC2" stroke-width="1.5"/><text x="367.59999999999997" y="42" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="12" fill="#15171C">Client calendar</text><line x1="414.4" y1="37" x2="427.4" y2="37" stroke="#5E6470" stroke-width="1.5" marker-end="url(#ahm)"/><rect x="431.15" y="10" width="88.1" height="54" rx="10" fill="#FBFBF8" stroke="#C9CCC2" stroke-width="1.5"/><text x="475.2" y="42" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="12" fill="#15171C">Follow-up</text></svg></div>
+  <div class="meta"><span class="status live">In production</span><span>Full-stack · telephony · integrations</span></div>
+  <h3>Sales CRM &amp; caller console</h3>
+  <p>The CRM a calling team works in all day: a browser power-dialer, lead queues, booking onto clients' own calendars, and follow-ups that fire on time.</p>
+  <div class="nums"><div><strong>17,000+</strong>leads managed</div><div><strong>250+</strong>production releases</div></div>
+  <span class="go">Read the case study</span>
+</a>
+      <a class="case reveal" href="work/ai-call-grading.html">
+  <div class="art"><svg viewBox="0 0 520 76" role="img" aria-label="Transcript to Claude to Evidence check to Scoreboard" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ahm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#5E6470"/></marker></defs><rect x="0.75" y="10" width="115" height="54" rx="10" fill="#FBFBF8" stroke="#C9CCC2" stroke-width="1.5"/><text x="58.25" y="42" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="12" fill="#15171C">Transcript</text><line x1="118.5" y1="37" x2="131.5" y2="37" stroke="#5E6470" stroke-width="1.5" marker-end="url(#ahm)"/><rect x="135.25" y="10" width="115" height="54" rx="10" fill="#15171C" stroke="#15171C" stroke-width="1.5"/><text x="192.75" y="42" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="12" fill="#F2F3EE">Claude</text><line x1="253" y1="37" x2="266" y2="37" stroke="#5E6470" stroke-width="1.5" marker-end="url(#ahm)"/><rect x="269.75" y="10" width="115" height="54" rx="10" fill="#FBFBF8" stroke="#D7263D" stroke-width="1.5"/><text x="327.25" y="42" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="12" fill="#15171C">Evidence check</text><line x1="387.5" y1="37" x2="400.5" y2="37" stroke="#5E6470" stroke-width="1.5" marker-end="url(#ahm)"/><rect x="404.25" y="10" width="115" height="54" rx="10" fill="#FBFBF8" stroke="#C9CCC2" stroke-width="1.5"/><text x="461.75" y="42" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="12" fill="#15171C">Scoreboard</text></svg></div>
+  <div class="meta"><span class="status live">In production</span><span>LLM evaluation · human in the loop</span></div>
+  <h3>AI call grading &amp; coaching</h3>
+  <p>Every practice call and live call is scored against the team's own training rubric, with the evidence quoted, so coaching is about what was really said.</p>
+  <div class="nums"><div><strong>10</strong>tests in the open-source version</div><div><strong>0</strong>unproven grades on the board</div></div>
+  <span class="go">Read the case study</span>
+</a>
+      <a class="case reveal" href="work/data-pipelines.html">
+  <div class="art"><svg viewBox="0 0 520 76" role="img" aria-label="Source to Filter to Dedupe to CRM import" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ahm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#5E6470"/></marker></defs><rect x="0.75" y="10" width="115" height="54" rx="10" fill="#FBFBF8" stroke="#C9CCC2" stroke-width="1.5"/><text x="58.25" y="42" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="12" fill="#15171C">Source</text><line x1="118.5" y1="37" x2="131.5" y2="37" stroke="#5E6470" stroke-width="1.5" marker-end="url(#ahm)"/><rect x="135.25" y="10" width="115" height="54" rx="10" fill="#FBFBF8" stroke="#C9CCC2" stroke-width="1.5"/><text x="192.75" y="42" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="12" fill="#15171C">Filter</text><line x1="253" y1="37" x2="266" y2="37" stroke="#5E6470" stroke-width="1.5" marker-end="url(#ahm)"/><rect x="269.75" y="10" width="115" height="54" rx="10" fill="#FBFBF8" stroke="#D7263D" stroke-width="1.5"/><text x="327.25" y="42" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="12" fill="#15171C">Dedupe</text><line x1="387.5" y1="37" x2="400.5" y2="37" stroke="#5E6470" stroke-width="1.5" marker-end="url(#ahm)"/><rect x="404.25" y="10" width="115" height="54" rx="10" fill="#FBFBF8" stroke="#C9CCC2" stroke-width="1.5"/><text x="461.75" y="42" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="12" fill="#15171C">CRM import</text></svg></div>
+  <div class="meta"><span class="status live">In use</span><span>Data cleaning · enrichment · APIs</span></div>
+  <h3>Lead &amp; data pipelines</h3>
+  <p>Turning messy sources into lists a calling team can trust: no duplicates, no closed businesses, and no one who asked not to be called.</p>
+  <div class="nums"><div><strong>1,216</strong>verified leads in one run</div><div><strong>438 → 360</strong>rows to businesses</div></div>
+  <span class="go">Read the case study</span>
+</a>
+    </div>
+    <div class="minor">
+      <div class="reveal"><span class="kicker">BYU-Pathway Worldwide · 2025</span><h3>Planning Team Assistant</h3><p>A knowledge assistant built with Claude on the planning team's own documented procedures, for the questions the team asks every day.</p></div>
+      <div class="reveal"><span class="kicker">Personal · 2025–2026</span><h3>Operations agent</h3><p>My own AI workspace: a notes vault and a local dashboard, with assistants that triage Gmail and WhatsApp, research leads without inventing contacts, and send nothing until I approve it.</p></div>
+    </div>
+  </div>
+</section>
 
-    <article class="sys">
-      <div class="sys-meta"><b>AI voice caller</b>AI agent · voice · LLM<br>2026</div>
-      <div>
-        <h3>An AI agent that phones businesses, holds a real conversation and books meetings, with guard-rails before it touches a real lead.</h3>
-        <ul>
-          <li>Own real-time voice pipeline: telephony media stream → speech-to-text → Claude for the conversation → text-to-speech, instead of renting a hosted voice platform.</li>
-          <li>Trained against AI "sparring" prospects that play realistic owners (rushed, sceptical, gatekeeper), each call graded on a written rubric. Every transcript was reviewed and the script and prompts fixed until it passed.</li>
-          <li>Hard rules in code: calling hours in the lead's own time zone, do-not-call list, allowed states and line types, and no real leads until a named person signs off.</li>
-        </ul>
-        <div class="proof">
-          <div><strong>0/5 → 10/10</strong>practice calls passed</div>
-          <div><strong>96.8</strong>average score, final round</div>
-          <div><strong>410</strong>regression checks before a release</div>
-        </div>
-        <div class="tags"><span>Claude API</span><span>Twilio media streams</span><span>Deepgram</span><span>Node.js</span><span>TypeScript</span><span>DigitalOcean</span></div>
-      </div>
-    </article>
-
-    <article class="sys">
-      <div class="sys-meta"><b>Sales CRM &amp; caller console</b>full-stack · telephony · integrations<br>2025–2026</div>
-      <div>
-        <h3>The CRM the calling team works in all day: a browser power-dialer, lead queues, calendar booking onto clients' own calendars, and follow-ups that fire on time.</h3>
-        <ul>
-          <li>Browser calling with the Twilio Voice SDK; an inbound call opens the right lead's card before the caller answers.</li>
-          <li>Booking straight onto each client's calendar (Google Calendar OAuth, or emailed .ics invites), checked in the client's time zone, with a lock so two callers can't take the same slot.</li>
-          <li>Due-now follow-up pop-ups, email reminders, an appointments view, and a dashboard of calls, bookings and cost per appointment for the team lead.</li>
-          <li>Every release: copy live files, patch, run tests and a headless-browser check, back up, deploy, verify. Data edits are made with the service stopped, and a backup is taken first.</li>
-        </ul>
-        <div class="proof">
-          <div><strong>17,000+</strong>leads managed</div>
-          <div><strong>250+</strong>production releases</div>
-        </div>
-        <div class="tags"><span>Node.js / Express</span><span>Twilio Voice</span><span>Google Calendar API</span><span>Gmail API</span><span>Playwright</span><span>PM2 · Linux</span></div>
-      </div>
-    </article>
-
-    <article class="sys">
-      <div class="sys-meta"><b>AI grading &amp; coaching</b>LLM evaluation · human in the loop<br>2025–2026</div>
-      <div>
-        <h3>Every practice call and live call is scored against the team's own training rubric, with the evidence quoted, so coaching is about what was really said.</h3>
-        <ul>
-          <li>Rubric rebuilt from the company's training deck; Claude returns scores through a structured tool call.</li>
-          <li>Moved high-volume grading to a smaller, faster model to keep the running cost down.</li>
-          <li>Grades that can't be backed by the transcript go to a person instead of the scoreboard. The open-source version is <a href="https://github.com/akinwunmiefunshile-collab/ai-call-grader">ai-call-grader</a>.</li>
-        </ul>
-        <div class="tags"><span>Claude API</span><span>Structured output</span><span>Evals</span><span>Prompt design</span></div>
-      </div>
-    </article>
-
-    <article class="sys">
-      <div class="sys-meta"><b>Lead &amp; data pipelines</b>data cleaning · enrichment · APIs<br>2026</div>
-      <div>
-        <h3>Turning messy sources into lists a calling team can trust: no duplicates, no closed businesses, no one who asked not to be called.</h3>
-        <ul>
-          <li>Google Places lead finder with a hard request budget: one run produced 1,216 verified businesses across a US state, loaded straight into the CRM.</li>
-          <li>Merged a caller's old tracker spreadsheets into the live CRM: 438 rows down to 360 businesses, 5 do-not-call numbers blocked, earlier "no" answers closed out, and old notes attached to the rest. A dry run came first, then a backup, then the change.</li>
-        </ul>
-        <div class="tags"><span>Python</span><span>Google Places API</span><span>Deduplication</span><span>Data validation</span></div>
-      </div>
-    </article>
-
-    <article class="sys">
-      <div class="sys-meta"><b>Knowledge assistant</b>AI · operations<br>BYU-Pathway Worldwide, 2025</div>
-      <div>
-        <h3>A Planning Team Assistant that answers the team's process questions from its own knowledge base.</h3>
-        <ul>
-          <li>Built with Claude on the team's own documented procedures, for the questions the team asks every day.</li>
-        </ul>
-        <div class="tags"><span>Claude</span><span>Knowledge base</span></div>
-      </div>
-    </article>
-
-    <article class="sys">
-      <div class="sys-meta"><b>Personal operations agent</b>agents · automation<br>2025–2026</div>
-      <div>
-        <h3>My own AI workspace: a notes vault, a local dashboard and assistants that triage email and WhatsApp, draft replies, and only send after I approve.</h3>
-        <ul>
-          <li>Gmail and WhatsApp connected to one dashboard; reusable agent "skills" for daily briefings, inbox digests and lead research that refuses to invent contacts.</li>
-        </ul>
-        <div class="tags"><span>Claude Code</span><span>MCP</span><span>Next.js</span><span>Gmail API</span><span>WhatsApp</span></div>
-      </div>
-    </article>
-  </section>
-
-  <section id="code">
+<section id="code">
+  <div class="wrap">
     <div class="sec-head">
-      <h2>Open-source code</h2>
-      <p>Clean, standalone rebuilds of pieces of the systems above, with fictional sample data. Each one has tests that run with no API key and no network.</p>
+      <div><span class="kicker">Open source</span><h2>Code you can run</h2></div>
+      <p>Clean, standalone rebuilds of the core of the systems above, with fictional sample data. Each one has tests that run with no API key and no network.</p>
     </div>
     <div class="repos">
-      <a class="repo" href="https://github.com/akinwunmiefunshile-collab/ai-call-grader">
-        <span class="path">/ai-call-grader</span>
-        <h3>AI Call Grader</h3>
-        <p>Grades call transcripts with Claude using a forced tool call, then verifies every quoted piece of evidence against the transcript. Grades it can't prove go to human review.</p>
-        <span class="foot"><span>Python · Claude API</span><span>10 tests</span></span>
-      </a>
-      <a class="repo" href="https://github.com/akinwunmiefunshile-collab/places-lead-finder">
-        <span class="path">/places-lead-finder</span>
-        <h3>Places Lead Finder</h3>
-        <p>Builds a call-ready lead list from the Google Places API: open businesses with phones, in the right state, deduped by place and phone, under a hard request budget.</p>
-        <span class="foot"><span>Python · REST API</span><span>5 tests</span></span>
-      </a>
-      <a class="repo" href="https://github.com/akinwunmiefunshile-collab/call-log-cleaner">
-        <span class="path">/call-log-cleaner</span>
-        <h3>Call Log Cleaner</h3>
-        <p>Merges messy call-tracker spreadsheets into one CRM-ready list plus a do-not-call list. Reads .xlsx with the standard library; the strongest outcome wins.</p>
-        <span class="foot"><span>Python · data cleaning</span><span>5 tests</span></span>
-      </a>
+      <a class="repo reveal" href="https://github.com/akinwunmiefunshile-collab/ai-call-grader"><span class="path"><span>/ai-call-grader</span><span>↗</span></span><h3>AI Call Grader</h3><p>Grades call transcripts with Claude through a forced tool call, then checks every quoted piece of evidence against the transcript. Grades it can't prove go to a person.</p><span class="foot"><span>Python · Claude API</span><b>10 tests passing</b></span></a>
+      <a class="repo reveal" href="https://github.com/akinwunmiefunshile-collab/places-lead-finder"><span class="path"><span>/places-lead-finder</span><span>↗</span></span><h3>Places Lead Finder</h3><p>A call-ready lead list from the Google Places API: open businesses with a phone, in the right state, deduplicated, under a hard request budget.</p><span class="foot"><span>Python · REST API</span><b>5 tests passing</b></span></a>
+      <a class="repo reveal" href="https://github.com/akinwunmiefunshile-collab/call-log-cleaner"><span class="path"><span>/call-log-cleaner</span><span>↗</span></span><h3>Call Log Cleaner</h3><p>Merges messy call-tracker spreadsheets into one CRM-ready list plus a do-not-call list. Reads .xlsx with the standard library; the strongest outcome wins.</p><span class="foot"><span>Python · data cleaning</span><b>5 tests passing</b></span></a>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="how">
+<section id="how">
+  <div class="wrap">
     <div class="sec-head">
-      <h2>How I work</h2>
-      <p>I build with AI coding tools (mostly Claude Code) as a pair programmer, and own the design, the testing and the production releases myself.</p>
+      <div><span class="kicker">Approach</span><h2>How I work</h2></div>
+      <p>I build with AI coding tools, mostly Claude Code, as a pair programmer. The design, the testing and the production releases are mine.</p>
     </div>
     <div class="rules">
-      <div class="rule"><h3>Verify the model, don't trust it</h3><p>Structured output, evidence checks and recomputed totals. Anything unproven goes to a person.</p></div>
-      <div class="rule"><h3>Test before it ships</h3><p>Unit tests, headless-browser checks and regression suites run before every release, not after a complaint.</p></div>
-      <div class="rule"><h3>Real people come first</h3><p>Do-not-call lists, calling hours in the lead's own time zone, and a sign-off before any AI reaches a real customer.</p></div>
-      <div class="rule"><h3>Cost has a ceiling</h3><p>Request budgets, smaller models where they grade as well, and spend tracked per service.</p></div>
-      <div class="rule"><h3>Reversible changes</h3><p>Backups before every data edit and every release, dry runs first, and hash checks so I never overwrite someone else's change.</p></div>
-      <div class="rule"><h3>Plain reporting</h3><p>Every test call reviewed: what went wrong, what I changed, and the retest result.</p></div>
+      <div class="rule reveal"><span class="n">01</span><h3>Verify the model, don't trust it</h3><p>Structured output, evidence checks and recomputed totals. Anything unproven goes to a person.</p></div>
+      <div class="rule reveal"><span class="n">02</span><h3>Test before it ships</h3><p>Unit tests, headless-browser checks and regression suites before every release, not after a complaint.</p></div>
+      <div class="rule reveal"><span class="n">03</span><h3>Real people come first</h3><p>Do-not-call lists, calling hours in the lead's own time zone, and a sign-off before any AI reaches a real customer.</p></div>
+      <div class="rule reveal"><span class="n">04</span><h3>Cost has a ceiling</h3><p>Request budgets, smaller models where they do the job, and spend tracked per service.</p></div>
+      <div class="rule reveal"><span class="n">05</span><h3>Every change can be undone</h3><p>Backups before every data edit and release, dry runs first, and hash checks so nobody's work is overwritten.</p></div>
+      <div class="rule reveal"><span class="n">06</span><h3>Plain reporting</h3><p>Every test call reviewed: what went wrong, what changed, and the retest result.</p></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section>
-    <div class="sec-head"><h2>Tools</h2><p>What I use day to day.</p></div>
+<section id="tools">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="kicker">Toolkit</span><h2>What I use</h2></div><p>Day to day, in production.</p></div>
     <div class="stack">
-      <div><h3>AI</h3><p>Claude API, tool use &amp; structured output, prompt and rubric design, evals, MCP, Claude Code</p></div>
-      <div><h3>Languages</h3><p>JavaScript / Node.js, TypeScript, Python, SQL, HTML &amp; CSS</p></div>
-      <div><h3>Integrations</h3><p>Twilio Voice, Google Calendar, Gmail, Google Places, Stripe, PayPal, Deepgram, webhooks</p></div>
-      <div><h3>Running it</h3><p>Linux, PM2, DigitalOcean, Git &amp; GitHub, Playwright, backups &amp; monitoring</p></div>
+      <div><h3>AI</h3><ul><li>Claude API</li><li>Tool use &amp; structured output</li><li>Prompt &amp; rubric design</li><li>Evals</li><li>MCP · Claude Code</li></ul></div>
+      <div><h3>Languages</h3><ul><li>JavaScript · Node.js</li><li>TypeScript</li><li>Python</li><li>SQL</li><li>HTML &amp; CSS</li></ul></div>
+      <div><h3>Integrations</h3><ul><li>Twilio Voice</li><li>Google Calendar &amp; Gmail</li><li>Google Places</li><li>Deepgram</li><li>Stripe · PayPal · webhooks</li></ul></div>
+      <div><h3>Running it</h3><ul><li>Linux · PM2</li><li>DigitalOcean</li><li>Git &amp; GitHub</li><li>Playwright</li><li>Backups &amp; monitoring</li></ul></div>
     </div>
-  </section>
-  </main>
-
-  <footer id="contact">
+  </div>
+</section>
+</main>
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <span class="kicker">Contact</span>
     <h2>Let's build something that works on Monday morning.</h2>
-    <p>Open to remote roles and contracts in AI systems, automation and integrations. I work US hours from Lagos.</p>
+    <p>Open to remote roles and contracts in AI systems, automation and integrations. Based in Lagos, and I work US hours.</p>
     <div class="cta">
-      <a class="btn main" href="mailto:akinwunmiefunshile@gmail.com">akinwunmiefunshile@gmail.com</a>
-      <a class="btn" href="https://linkedin.com/in/akinwunmi-efunshile-b4215020">LinkedIn</a>
-      <a class="btn" href="https://github.com/akinwunmiefunshile-collab">GitHub</a>
+      <a class="btn main" href="mailto:akinwunmiefunshile@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>akinwunmiefunshile@gmail.com</a>
+      <a class="btn" href="https://linkedin.com/in/akinwunmi-efunshile-b4215020"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>LinkedIn</a>
+      <a class="btn" href="https://github.com/akinwunmiefunshile-collab"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>GitHub</a>
     </div>
-    <p class="small">© 2026 Akinwunmi Efunshile. Sample transcripts and data on this site are fictional.</p>
-  </footer>
-</div>
+    <div class="foot-row"><span>© <span id="year">2026</span> Akinwunmi Efunshile</span><span>Sample transcripts and data on this site are fictional. Production code is private; <a href="https://github.com/akinwunmiefunshile-collab">public code is on GitHub</a>.</span></div>
+  </div>
+</footer>
+<script src="assets/site.js" defer></script>
 </body>
 </html>

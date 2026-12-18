@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales CRM &amp; caller console · Akinwunmi Efunshile</title>
+<meta name="description" content="The CRM a calling team works in all day: a browser power-dialer, lead queues, booking onto clients' own calendars, and follow-ups that fire on time.">
+<link rel="canonical" href="https://akinwunmiefunshile-collab.github.io/work/sales-crm.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sales CRM &amp; caller console · Akinwunmi Efunshile">
+<meta property="og:description" content="The CRM a calling team works in all day: a browser power-dialer, lead queues, booking onto clients' own calendars, and follow-ups that fire on time.">
+<meta property="og:url" content="https://akinwunmiefunshile-collab.github.io/work/sales-crm.html">
+<meta property="og:image" content="https://akinwunmiefunshile-collab.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F2F3EE">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15171C"/><text x="6" y="22" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="15" fill="#F2F3EE">AE</text><circle cx="26" cy="25" r="3.2" fill="#D7263D"/></svg><span>akinwunmi efunshile</span></a>
+    <button class="menu-toggle" aria-controls="menu" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+    <nav class="menu" id="menu" aria-label="Main">
+      <a href="../index.html#work" aria-current="page">Work</a>
+      <a href="../about.html">About</a>
+      <a href="https://github.com/akinwunmiefunshile-collab">GitHub</a>
+      <a class="btn" href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap">
+  <p class="crumbs"><a href="../index.html#work">Work</a> / Sales CRM &amp; caller console</p>
+  <div class="cs-hero">
+    <p class="eyebrow"><span class="status live">In production</span>Full-stack · telephony · integrations</p>
+    <h1>The CRM a calling team lives in.</h1>
+    <p class="lede">The CRM a calling team works in all day: a browser power-dialer, lead queues, booking onto clients' own calendars, and follow-ups that fire on time.</p>
+    <dl class="facts"><div><dt>Role</dt><dd>Full-stack: features, integrations, releases</dd></div><div><dt>Timeline</dt><dd>2025 to now</dd></div><div><dt>Stack</dt><dd>Node.js, Express, Twilio Voice, Google APIs</dd></div><div><dt>Status</dt><dd>In production, used daily</dd></div></dl>
+  </div>
+  <div class="cs-body">
+    <nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#built">What I built</a><a href="#decisions">How releases work</a><a href="#results">Results</a></nav>
+    <article class="prose">
+<h2 id="problem">The problem</h2>
+<p>A team of callers books meetings for several US client businesses, each with its own calendar, time zone and rules. Spreadsheets and separate dialler apps meant lost call-backs, double bookings and nobody knowing what a lead had already said.</p>
+<h2 id="built">What I built</h2>
+<figure class="diagram"><svg viewBox="0 0 720 190" role="img" aria-label="From lead to booked meeting, with the checks that protect the team and the clients" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#5E6470"/></marker></defs><rect x="0.75" y="10" width="121.7" height="70" rx="10" fill="#FBFBF8" stroke="#C9CCC2" stroke-width="1.5"/><text x="61.6" y="42" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="14" fill="#15171C">Lead queue</text><text x="61.6" y="61" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5E6470">per caller</text><line x1="125.2" y1="45" x2="146.2" y2="45" stroke="#5E6470" stroke-width="1.5" marker-end="url(#ah)"/><rect x="149.95" y="10" width="121.7" height="70" rx="10" fill="#FBFBF8" stroke="#C9CCC2" stroke-width="1.5"/><text x="210.79999999999998" y="42" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="14" fill="#15171C">Browser call</text><text x="210.79999999999998" y="61" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5E6470">Twilio Voice</text><line x1="274.4" y1="45" x2="295.4" y2="45" stroke="#5E6470" stroke-width="1.5" marker-end="url(#ah)"/><rect x="299.15" y="10" width="121.7" height="70" rx="10" fill="#FBFBF8" stroke="#C9CCC2" stroke-width="1.5"/><text x="360" y="42" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="14" fill="#15171C">Outcome</text><text x="360" y="61" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5E6470">notes, result</text><line x1="423.59999999999997" y1="45" x2="444.59999999999997" y2="45" stroke="#5E6470" stroke-width="1.5" marker-end="url(#ah)"/><rect x="448.34999999999997" y="10" width="121.7" height="70" rx="10" fill="#FBFBF8" stroke="#C9CCC2" stroke-width="1.5"/><text x="509.2" y="42" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="14" fill="#15171C">Client calendar</text><text x="509.2" y="61" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5E6470">Google / .ics</text><line x1="572.8" y1="45" x2="593.8" y2="45" stroke="#5E6470" stroke-width="1.5" marker-end="url(#ah)"/><rect x="597.55" y="10" width="121.7" height="70" rx="10" fill="#FBFBF8" stroke="#C9CCC2" stroke-width="1.5"/><text x="658.4" y="42" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="14" fill="#15171C">Follow-up</text><text x="658.4" y="61" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5E6470">pop-up, email</text><line x1="8" y1="106" x2="712" y2="106" stroke="#D7263D" stroke-width="1" stroke-dasharray="4 4"/><text x="0" y="99" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#D7263D" letter-spacing="1">CHECKED ON EVERY RUN</text><rect x="0.75" y="126" width="169.5" height="38" rx="19" fill="#F6EEE6" stroke="#E7C9B5"/><text x="85.5" y="149" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#6B3B1F">calling hours</text><rect x="183.75" y="126" width="169.5" height="38" rx="19" fill="#F6EEE6" stroke="#E7C9B5"/><text x="268.5" y="149" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#6B3B1F">do-not-call</text><rect x="366.75" y="126" width="169.5" height="38" rx="19" fill="#F6EEE6" stroke="#E7C9B5"/><text x="451.5" y="149" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#6B3B1F">one lock per calendar</text><rect x="549.75" y="126" width="169.5" height="38" rx="19" fill="#F6EEE6" stroke="#E7C9B5"/><text x="634.5" y="149" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#6B3B1F">backups before change</text></svg><figcaption>Lead to booked meeting, with the checks that protect callers and clients.</figcaption></figure><ul>
+<li><strong>Caller console.</strong> Browser calling through the Twilio Voice SDK, with the lead's history, script and notes on one screen. An incoming call opens the right lead's card before the caller answers.</li>
+<li><strong>Booking onto clients' calendars.</strong> Google Calendar through OAuth, or an emailed .ics invite for clients on other systems. Times are checked in the client's own time zone, and a per-calendar lock stops two callers taking the same slot.</li>
+<li><strong>Follow-ups that happen.</strong> A pop-up when a follow-up is due, the due lead served first, and email reminders before each one.</li>
+<li><strong>Appointments view.</strong> Each caller's bookings in the console and on their CRM calendar, with cancelled ones kept out.</li>
+<li><strong>Team lead dashboard.</strong> Calls, conversations, bookings, practice time and cost per appointment, per caller per day.</li>
+<li><strong>Training.</strong> Practice calls against AI prospects, graded on the team's rubric (see <a href="ai-call-grading.html">AI grading</a>).</li>
+</ul>
+<h2 id="decisions">How releases work</h2>
+<div class="decisions">
+<div class="decision"><h3>Patch against what is actually live</h3><p>Before a change, the live files are copied and hashed. If anything changed on the server since, the release stops instead of overwriting someone else's work.</p></div>
+<div class="decision"><h3>Test, then a real browser</h3><p>Unit tests plus a headless-browser check of the screen that changed, before the release.</p></div>
+<div class="decision"><h3>Backups and quiet hours</h3><p>Every release and every data edit makes a backup first. Restarts happen outside the calling shift, and the health check runs straight after.</p></div>
+<div class="decision"><h3>Data edits are dry-run first</h3><p>Bulk changes (closing out leads, adding do-not-call numbers) run as a dry run with counts before they are applied with the service stopped.</p></div>
+</div>
+<h2 id="results">Results</h2>
+<div class="results"><div><strong>17,000+</strong>leads in the calling system</div><div><strong>250+</strong>production releases</div><div><strong>1 lock</strong>per client calendar, so two callers can never take the same slot</div></div>
+    </article>
+  </div>
+  <nav class="pager" aria-label="More case studies">
+    <a href="ai-voice-caller.html"><span>← Previous</span><b>AI voice caller</b></a>
+    <a class="next" href="ai-call-grading.html"><span>Next →</span><b>AI call grading &amp; coaching</b></a>
+  </nav>
+</div>
+</main>
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <span class="kicker">Contact</span>
+    <h2>Let's build something that works on Monday morning.</h2>
+    <p>Open to remote roles and contracts in AI systems, automation and integrations. Based in Lagos, and I work US hours.</p>
+    <div class="cta">
+      <a class="btn main" href="mailto:akinwunmiefunshile@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>akinwunmiefunshile@gmail.com</a>
+      <a class="btn" href="https://linkedin.com/in/akinwunmi-efunshile-b4215020"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>LinkedIn</a>
+      <a class="btn" href="https://github.com/akinwunmiefunshile-collab"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>GitHub</a>
+    </div>
+    <div class="foot-row"><span>© <span id="year">2026</span> Akinwunmi Efunshile</span><span>Sample transcripts and data on this site are fictional. Production code is private; <a href="https://github.com/akinwunmiefunshile-collab">public code is on GitHub</a>.</span></div>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
